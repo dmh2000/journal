@@ -193,6 +193,49 @@ async function loadEntries(): Promise<void> {
   }
 }
 
+// Meteor animation system
+function createMeteorLayer(): void {
+  const layer = document.createElement('div');
+  layer.id = 'meteor-layer';
+  document.body.insertBefore(layer, document.getElementById('app'));
+}
+
+function spawnMeteor(): void {
+  const layer = document.getElementById('meteor-layer');
+  if (!layer) return;
+
+  const meteor = document.createElement('div');
+  meteor.className = 'meteor';
+
+  // Random starting position (top-right area)
+  const startX = 50 + Math.random() * 50; // 50-100% from left
+  const startY = Math.random() * 30; // 0-30% from top
+
+  meteor.style.left = `${startX}vw`;
+  meteor.style.top = `${startY}vh`;
+
+  // Random duration between 1.5-2.5 seconds
+  const duration = 1.5 + Math.random();
+  meteor.style.animation = `meteor-fall ${duration}s linear forwards`;
+
+  layer.appendChild(meteor);
+
+  // Remove meteor after animation completes
+  setTimeout(() => {
+    meteor.remove();
+  }, duration * 1000);
+}
+
+function scheduleMeteor(): void {
+  // Meteor appears every 15 seconds
+  const delay = 15 * 1000;
+
+  setTimeout(() => {
+    spawnMeteor();
+    scheduleMeteor(); // Schedule next meteor
+  }, delay);
+}
+
 // Register service worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -203,4 +246,6 @@ if ('serviceWorker' in navigator) {
 }
 
 // Initialize app
+createMeteorLayer();
 renderApp();
+scheduleMeteor();

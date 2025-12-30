@@ -196,3 +196,54 @@ textarea::placeholder {
 .fade-in {
   animation: fadeIn 0.3s ease forwards;
 }
+
+/* Meteor animation layer */
+#meteor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+  z-index: 2;
+}
+
+.meteor {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: linear-gradient(45deg, #fff, #00CED1);
+  border-radius: 50%;
+  box-shadow:
+    0 0 6px 2px rgba(0, 206, 209, 0.8),
+    0 0 12px 4px rgba(0, 206, 209, 0.4);
+  opacity: 0;
+}
+
+.meteor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(to right, rgba(0, 206, 209, 0.8), transparent);
+  transform: translateY(-50%);
+}
+
+@keyframes meteor-fall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-45deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-120vw, 120vh) rotate(-45deg);
+  }
+}
