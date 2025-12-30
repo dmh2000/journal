@@ -38,5 +38,3 @@ export function createEntry(id: string, content: string, createdAt: string): Ent
   stmt.run(id, content, createdAt);
   return { id, content, created_at: createdAt };
 }
-
-export default db;
