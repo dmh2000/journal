@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brass: #B87333;
+  --color-brass-light: #D4956A;
+  --color-bronze: #4A3728;
+  --color-bronze-dark: #2D221A;
+  --color-cream: #F5E6C8;
+  --color-cyan: #00CED1;
+  --color-cyan-glow: #00FFE5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-image: url('/supermassive-black-hole.webp');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--color-cream);
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Steampunk panel styling */
+.panel {
+  background: linear-gradient(135deg, rgba(74, 55, 40, 0.9) 0%, rgba(45, 34, 26, 0.95) 100%);
+  border: 2px solid var(--color-brass);
+  border-radius: 12px;
+  box-shadow:
+    0 0 20px rgba(184, 115, 51, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Button styling */
+.btn {
+  background: linear-gradient(180deg, var(--color-brass) 0%, #8B5A2B 100%);
+  border: 2px solid var(--color-brass-light);
+  border-radius: 8px;
+  color: var(--color-cream);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.875rem;
+}
+
+.btn:hover {
+  background: linear-gradient(180deg, var(--color-brass-light) 0%, var(--color-brass) 100%);
+  box-shadow: 0 0 15px rgba(0, 206, 209, 0.5);
+  border-color: var(--color-cyan);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: linear-gradient(180deg, rgba(74, 55, 40, 0.8) 0%, rgba(45, 34, 26, 0.9) 100%);
+  border-color: var(--color-brass);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(180deg, rgba(74, 55, 40, 1) 0%, rgba(45, 34, 26, 1) 100%);
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.modal-backdrop.active .modal-content {
+  transform: scale(1);
+}
+
+/* Textarea styling */
+textarea {
+  background: rgba(26, 26, 26, 0.9);
+  border: 2px solid var(--color-brass);
+  border-radius: 8px;
+  color: var(--color-cream);
+  padding: 1rem;
+  font-size: 1rem;
+  resize: vertical;
+  min-height: 150px;
+  font-family: inherit;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 10px rgba(0, 206, 209, 0.3);
+}
+
+textarea::placeholder {
+  color: rgba(245, 230, 200, 0.5);
+}
+
+/* Entry card styling */
+.entry-card {
+  background: linear-gradient(135deg, rgba(74, 55, 40, 0.85) 0%, rgba(45, 34, 26, 0.9) 100%);
+  border: 1px solid var(--color-brass);
+  border-radius: 8px;
+  padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+.entry-card:hover {
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 12px rgba(0, 206, 209, 0.2);
+}
+
+/* Header styling */
+.header-title {
+  font-family: 'Georgia', serif;
+  text-shadow: 0 0 20px rgba(0, 206, 209, 0.5);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(45, 34, 26, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-brass);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brass-light);
+}
+
+/* Animation for loading */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(0, 206, 209, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 206, 209, 0.8);
+  }
+}
+
+.loading {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* Fade in animation for entries */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
